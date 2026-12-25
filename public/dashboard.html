@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sirgate Key Manager</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<form id="login" hidden><h1>Sirgate Key Manager</h1><label>Password <input type="password" id="password" required autocomplete="current-password"></label><button>Log in</button></form>
+<div id="app" hidden>
+<nav><strong>Sirgate Key Manager</strong><a href="#overview">Overview</a><a href="#keys">API Keys</a><a href="#activity">Activity</a><a href="#settings">Settings</a></nav>
+<main>
+<section id="overview"><h2>Overview</h2><div id="cards"></div></section>
+<section id="keys"><h2>API Keys</h2>
+<form id="create"><label>How many <input id="count" type="number" min="1" max="50" value="1"></label><label>Expires in days (0 = never) <input id="days" type="number" min="0" max="3650" value="30"></label><button>Create keys</button></form>
+<div id="fresh" hidden><p>New keys. This panel is shown once.</p><pre id="freshList"></pre><button id="dismiss">Dismiss</button></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>API Key</th><th>Status</th><th>Device ID</th><th>Created At</th><th>Expires</th><th>Last Used</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="activity"><h2>Activity</h2><h3>Most recently used keys</h3><ul id="recent"></ul><h3 id="logTitle">Recent activity</h3><button id="all" hidden>Show all activity</button><ul id="log"></ul></section>
+<section id="settings"><h2>Settings</h2><p>Data and sessions live in one server instance’s memory and reset without warning.</p><button id="logout">Log out</button></section>
+</main></div>
+<p id="msg" role="status"></p>
+<script type="module" src="/js/dashboard.js"></script></body></html>
